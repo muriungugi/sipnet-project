@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SIPNet - Scout Impact & Peace Network</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🌍 SIPNet</h1>
+  <p>Scout Impact & Peace Network</p>
+  <p class="motto">“Be Prepared” - Scout Motto</p>
+</header>
+
+<nav>
+  <button onclick="showSection('home')">Home</button>
+  <button onclick="showSection('sdg')">SDGs</button>
+  <button onclick="showSection('peace')">Peace Dialogue</button>
+  <button onclick="showSection('report')">Report Issue</button>
+  <button onclick="showSection('impact')">Impact</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <h2>Welcome to SIPNet</h2>
+  <p>A Scout-led platform promoting peace, SDGs, and community action.</p>
+
+  <h3>🎯 SDGs Covered</h3>
+  <ul>
+    <li>SDG 3 - Good Health and Well-being</li>
+    <li>SDG 4 - Quality Education</li>
+    <li>SDG 10 - Reduced Inequalities</li>
+    <li>SDG 11 - Sustainable Cities and Communities</li>
+    <li>SDG 13 - Climate Action</li>
+    <li>SDG 16 - Peace, Justice and Strong Institutions</li>
+    <li>SDG 17 - Partnerships for the Goals</li>
+  </ul>
+</section>
+
+<!-- SDG -->
+<section id="sdg">
+  <h2>🌱 Sustainable Development Goals</h2>
+
+  <div class="card">🕊️ SDG 16 - Peace & Justice</div>
+  <div class="card">🌍 SDG 11 - Sustainable Cities</div>
+  <div class="card">🌳 SDG 13 - Climate Action</div>
+  <div class="card">📚 SDG 4 - Quality Education</div>
+  <div class="card">🤝 SDG 17 - Partnerships</div>
+  <div class="card">❤️ SDG 3 - Health & Well-being</div>
+</section>
+
+<!-- PEACE -->
+<section id="peace">
+  <h2>🕊️ Peace Dialogue Board</h2>
+
+  <input id="peaceInput" placeholder="Share a peace idea...">
+  <button onclick="addPeace()">Post</button>
+
+  <ul id="peaceList"></ul>
+</section>
+
+<!-- REPORT -->
+<section id="report">
+  <h2>📍 Report Community Issue</h2>
+
+  <input id="issueInput" placeholder="Describe the issue...">
+  <button onclick="addIssue()">Submit</button>
+
+  <ul id="issueList"></ul>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <h2>📊 Impact Tracker</h2>
+  <p>Peace Posts: <span id="peaceCount">0</span></p>
+  <p>Issues Reported: <span id="issueCount">0</span></p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
