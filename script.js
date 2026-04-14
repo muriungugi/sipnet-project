@@ -1,79 +1,23 @@
-function showSection(id) {
-  document.querySelectorAll("section").forEach(sec => {
-    sec.classList.remove("active");
-  });
-  document.getElementById(id).classList.add("active");
+function showSDG(id) {
+  let sdg = {
+    1: "End poverty everywhere.",
+    2: "End hunger and improve nutrition.",
+    3: "Ensure healthy lives and well-being.",
+    4: "Provide quality education for all.",
+    5: "Achieve gender equality.",
+    6: "Ensure clean water and sanitation.",
+    7: "Provide affordable clean energy.",
+    8: "Promote decent work and growth.",
+    9: "Build infrastructure and innovation.",
+    10: "Reduce inequalities.",
+    11: "Make cities safe and sustainable.",
+    12: "Promote responsible consumption.",
+    13: "Take action on climate change.",
+    14: "Protect oceans and marine life.",
+    15: "Protect ecosystems and forests.",
+    16: "Promote peace and justice.",
+    17: "Strengthen global partnerships."
+  };
+
+  document.getElementById("sdgInfo").textContent = sdg[id];
 }
-
-// Add Peace Idea
-function addPeace() {
-  let input = document.getElementById("peaceInput");
-  let list = document.getElementById("peaceList");
-
-  if (input.value.trim() === "") return;
-
-  let li = document.createElement("li");
-  li.textContent = input.value;
-  list.appendChild(li);
-
-  saveData("peace", input.value);
-  input.value = "";
-  updateCounts();
-}
-
-// Add Issue Report
-function addIssue() {
-  let input = document.getElementById("issueInput");
-  let list = document.getElementById("issueList");
-
-  if (input.value.trim() === "") return;
-
-  let li = document.createElement("li");
-  li.textContent = input.value;
-  list.appendChild(li);
-
-  saveData("issue", input.value);
-  input.value = "";
-  updateCounts();
-}
-
-// Save to localStorage
-function saveData(type, value) {
-  let data = JSON.parse(localStorage.getItem(type)) || [];
-  data.push(value);
-  localStorage.setItem(type, JSON.stringify(data));
-}
-
-// Load saved data
-function loadData() {
-  let peace = JSON.parse(localStorage.getItem("peace")) || [];
-  let issues = JSON.parse(localStorage.getItem("issue")) || [];
-
-  let peaceList = document.getElementById("peaceList");
-  let issueList = document.getElementById("issueList");
-
-  peace.forEach(p => {
-    let li = document.createElement("li");
-    li.textContent = p;
-    peaceList.appendChild(li);
-  });
-
-  issues.forEach(i => {
-    let li = document.createElement("li");
-    li.textContent = i;
-    issueList.appendChild(li);
-  });
-
-  updateCounts();
-}
-
-// Update counters
-function updateCounts() {
-  let peace = JSON.parse(localStorage.getItem("peace")) || [];
-  let issues = JSON.parse(localStorage.getItem("issue")) || [];
-
-  document.getElementById("peaceCount").textContent = peace.length;
-  document.getElementById("issueCount").textContent = issues.length;
-}
-
-loadData();
